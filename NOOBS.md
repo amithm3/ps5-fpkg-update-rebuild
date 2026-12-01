@@ -35,6 +35,12 @@ export DYLD_FALLBACK_LIBRARY_PATH="$(dirname "$TOOL")"
 ```
 
 On Windows or Linux, look in the `backend/native` folder inside the UltraPack download.
+On Windows the file is `ffpfsc-pkg-tool.exe`.
+
+**On Windows, run the commands in Git Bash** (it comes with
+[Git for Windows](https://git-scm.com/download/win)) or in WSL, not in `cmd` or PowerShell.
+The commands use shell syntax (`VAR=…`, `"$VAR"`, `$(cat …)`) that `cmd` and PowerShell
+don't understand, and PowerShell's `>` writes files in an encoding the scripts can't read.
 
 The commands below use these names. Swap in your own paths:
 
@@ -83,6 +89,11 @@ This prints the **new** files and the **changed** files, and writes the lists to
 python3 -I "$REPO/scripts/rebuild_changed_files.py" work/patch work/basefiles work/patch $(cat work/members-changed.txt)
 ```
 
+**If step 3 printed `SIZE CHANGED: 0`**, skip the last two lines. `members-changed.txt`
+is then empty, and `extract-inner` stops with `--members file lists no paths`. Your
+update only adds files, so the first line has already pulled out everything the patch
+needs. Go on to step 5.
+
 The last line completes the changed files. The update only carries the parts that
 changed, so the rest is filled in from your base.
 
@@ -91,6 +102,10 @@ changed, so the rest is filled in from your base.
 ```sh
 cd work/patch && zip -r ../patch.zip . -x '.DS_Store' && cd -
 ```
+
+Git Bash on Windows has no `zip`. Instead, open `work/patch` in File Explorer, select
+everything inside it, right-click and choose **Compress to ZIP file**, then name it
+`patch.zip`.
 
 Check that the ZIP holds the game's paths at its top level, for example `eboot.bin` and
 `sce_module/...`, not a wrapping folder. Leave out `sce_sys/param.json`: Onix Hub

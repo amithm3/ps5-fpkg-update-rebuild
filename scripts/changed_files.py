@@ -42,3 +42,6 @@ for name, items in (("new", new), ("changed", changed), ("all", new + changed)):
     with open(f"{prefix}-{name}.txt", "w") as fh:
         fh.write("".join(p + "\n" for p in items))
 print(f"wrote {prefix}-new.txt, {prefix}-changed.txt, {prefix}-all.txt")
+if not changed:
+    print(f"\nNo file changed size, so {prefix}-changed.txt is empty. In step 4 of NOOBS.md,\n"
+          "run only the first extract-inner line and skip the other two.")

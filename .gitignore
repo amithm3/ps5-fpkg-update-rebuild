@@ -1,0 +1,7 @@
+__pycache__/
+*.pkg
+*.zip
+*.bin
+*.prx
+*.sprx
+.DS_Store

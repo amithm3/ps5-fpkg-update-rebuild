@@ -198,4 +198,18 @@ They use only the Python standard library. Run them with `python3 -I`.
 - [MkPFS](https://github.com/PSBrew/MkPFS)
 - BFpilot: file manager and download API used for read-only checks
 
-For use with games and packages you are entitled to use.
+## Disclaimer
+
+This repository is documentation and research notes, provided as is, without
+warranty of any kind (see [LICENSE](LICENSE)). It contains no game files, keys or
+copyrighted content, and it isn't affiliated with or endorsed by Sony Interactive
+Entertainment or any game publisher.
+
+Modifying a console or its software can void warranties, break terms of service, damage
+installed data or make a game unplayable. You use this information and these scripts at
+your own risk. You alone are responsible for complying with the laws and agreements that
+apply to you, and for using only games and packages you are entitled to use.
+
+## License
+
+[MIT](LICENSE)

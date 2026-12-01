@@ -71,9 +71,9 @@ Each of these alone is enough for the PS5 to refuse it:
 1. **Wrong fingerprint.** The update's `OriginGame` was `fb0be14d…`. The installed
    base's Game digest was `f37baf26…`.
 2. **Wrong layout.** `update-relocinfo.dat` expected a base of at least 3,361,682
-   blocks (about 220 GB). The installed base had 3,233,145. 128,537 of the blocks the
-   update keeps "in place" pointed past the end of this base.
-   `scripts/relocinfo.py <update.pkg> <base_blocks>` shows this.
+   blocks (about 220 GB). The installed base's image had 3,233,145 (`FIH` field `0x18`
+   divided by `0x10000`). 128,537 of the blocks the update keeps "in place" pointed past
+   the end of this base. `scripts/relocinfo.py <update.pkg> 3233145` shows this.
 3. **Different base build.** The update's `origin-param.json` expected system
    software `0x12000000`. This base had been repacked with `0x01000000`.
 4. **The installer.** BFpilot's installer only handles `FIH` packages, and this was an
@@ -154,9 +154,10 @@ GET  /api/patchstatus                     # state, log, replaced/added counts, o
 
 - `scripts/gdigests.py <new-update.pkg> <cnt offset>`: `Origin` and `OriginGame` must
   equal the base's `Content` and `Game` digests.
-- `scripts/relocinfo.py <new-update.pkg> <base blocks>`: no references past the end of
-  the base. Here, 3,230,597 blocks were kept in place, which equals the base's
-  `inner_blocks`, and 2,599 came from the update.
+- `scripts/relocinfo.py <new-update.pkg> <base image blocks>`: no references past the end
+  of the base. Use the base's image size in blocks, from its `FIH` header field `0x18`
+  divided by `0x10000`: 3,233,145 here. Here, 3,230,597 blocks were kept in place, which
+  equals the base's `inner_blocks`, and 2,599 came from the update.
 - `param.json`: `contentVersion` is the new version, `originContentVersion` the base's.
 
 ### Install

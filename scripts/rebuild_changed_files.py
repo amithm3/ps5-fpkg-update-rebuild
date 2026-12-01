@@ -7,6 +7,11 @@ base's copy of each file, trims it to the update's size (which drops the
 packaging tool's trailing name marker, e.g. b"\\x00\\x00\\x17\\x00\\x08eboot:..."),
 and lays the update's real (non-zero) chunks over it.
 
+A file with no real chunks at all wasn't touched by the update (changed_files.py
+lists same-size game code just in case). It is left out: nothing is written, and
+its all-zero extracted copy is deleted from <holey_dir>, so it can't end up in
+the patch.
+
 usage: rebuild_changed_files.py <holey_dir> <base_dir> <out_dir> <relative/file> [...]
 """
 import os
@@ -29,6 +34,10 @@ def main() -> None:
             if c.strip(b"\0"):
                 out[i:i + len(c)] = c
                 real += 1
+        if real == 0:
+            os.remove(os.path.join(holey_dir, rel))
+            print(f"{rel}: not changed by the update, left out of the patch")
+            continue
         dest = os.path.join(out_dir, rel)
         os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)
         with open(dest, "wb") as fh:

@@ -78,8 +78,12 @@ Use a drive formatted APFS (Mac) or NTFS (Windows), which support sparse files.
 python3 -I "$REPO/scripts/changed_files.py" work/base_tree.json work/update_tree.json work/members
 ```
 
-This prints the **new** files and the **changed** files, and writes the lists to
-`work/members-new.txt`, `work/members-changed.txt` and `work/members-all.txt`.
+This prints the **new** files and the files that **may have changed**, and writes the
+lists to `work/members-new.txt`, `work/members-changed.txt` and `work/members-all.txt`.
+
+"May have changed" covers every file whose size differs, plus all game code
+(`eboot.bin`, `.prx`, `.sprx`) of the same size: a mod can change a few bytes of code
+without changing its size. Step 4 checks those and drops the ones that didn't change.
 
 ## 4. Pull those files out
 
@@ -89,13 +93,14 @@ This prints the **new** files and the **changed** files, and writes the lists to
 python3 -I "$REPO/scripts/rebuild_changed_files.py" work/patch work/basefiles work/patch $(cat work/members-changed.txt)
 ```
 
-**If step 3 printed `SIZE CHANGED: 0`**, skip the last two lines. `members-changed.txt`
-is then empty, and `extract-inner` stops with `--members file lists no paths`. Your
-update only adds files, so the first line has already pulled out everything the patch
-needs. Go on to step 5.
-
 The last line completes the changed files. The update only carries the parts that
-changed, so the rest is filled in from your base.
+changed, so the rest is filled in from your base. A file the update didn't touch at all
+is printed as `not changed by the update, left out of the patch` and removed from
+`work/patch`.
+
+**Only if step 3 said `members-changed.txt is empty`**, skip the last two lines:
+`extract-inner` stops with `--members file lists no paths` on an empty list. Don't skip
+them just because `SIZE CHANGED` is 0: same-size game code still needs them.
 
 ## 5. Zip them
 

@@ -23,6 +23,7 @@ most of it copying files.
 | This repo | `git clone https://github.com/amithm3/ps5-fpkg-update-rebuild` |
 | [PS5 UltraPack](https://github.com/knutwurst/ps5-ultrapack/releases) | Only its package tool is used, `ffpfsc-pkg-tool`. |
 | [Onix Hub](https://github.com/abasow/onix-hub/releases) | Get `onix-hub.elf`. |
+| stuck understanding this? | ask claude / chatgpt to help you |
 
 **Where `ffpfsc-pkg-tool` is** after unzipping UltraPack on macOS:
 `PS5 UltraPack.app/Contents/Frameworks/backend/native/ffpfsc-pkg-tool`. On macOS, run it

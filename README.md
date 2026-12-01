@@ -8,6 +8,9 @@ game whose base package came from a different source than the update.
 No game files are in this repository. The scripts only read packages you
 already have.
 
+> **New to this? Follow [NOOBS.md](NOOBS.md) for plain step-by-step instructions.** The
+> rest of this README explains how and why it works.
+
 ## Summary
 
 | Step | Result |
@@ -88,8 +91,8 @@ A block-level update only fits the exact base file it was built against.
    unpacks the install-metadata ZIP.
 2. `scripts/build_sparse.py <update.pkg> <update-relocinfo.dat> <sparse.pkg>` places
    each update block at its target position in a sparse file (about 205 GB logical,
-   about 170 MB on disk with APFS). Append the update's `CNT` section at the image end
-   (`FIH` field `0x58`) so readers can find it.
+   about 300 MB on disk with APFS). The script appends the update's `CNT` section at the
+   image end (`FIH` field `0x58`) so package readers can find it.
 3. UltraPack's bundled `ffpfsc-pkg-tool` can then list and extract the updated tree
    with the default passcode:
    `ffpfsc-pkg-tool list-inner <sparse.pkg>` and
@@ -181,7 +184,8 @@ With the game running, its files are at `/mnt/sandbox/<TITLE>_000/app0`:
 | Script | What it does |
 |---|---|
 | `scripts/extract_pkg.py` | Writes an update's readable `sce_sys` entries and unpacks its install-metadata ZIP. |
-| `scripts/build_sparse.py` | Builds a sparse virtual target image from an update and its relocinfo. |
+| `scripts/build_sparse.py` | Builds a sparse virtual target image from an update and its relocinfo, with the update's `CNT` appended. |
+| `scripts/changed_files.py` | Compares base and update file listings and writes `--members` lists of new and changed files. |
 | `scripts/rebuild_changed_files.py` | Fills zero chunks of extracted changed files from the base's copies. |
 | `scripts/gdigests.py` | Prints a package's general digests (`CNT` entry `0x80`). |
 | `scripts/relocinfo.py` | Summarises a block map and checks it against a base size. |
